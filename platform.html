@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Platforma — PRISM</title>
+  <meta name="description" content="Platforma nauki Vulkan: instance, swapchain, render pass, deskryptory, synchronizacja, compute i ray tracing. Lekcje i quizy po polsku — kod piszesz w Visual Studio.">
+  <meta name="theme-color" content="#f7f8fd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f8fd'/%3E%3Cpath d='M32 8 56 52H8Z' fill='%236366f1' stroke='%23141a2e' stroke-width='2'/%3E%3Cpath d='M32 8v44M8 52l24-26 24 26' stroke='%23ec4899' stroke-width='2' opacity='.8'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <aside class="sidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>PRISM<small>akademia Vulkan</small></span>
+      </a>
+
+      <nav class="side-nav" aria-label="Nawigacja platformy">
+        <a class="side-link" href="#/dashboard" data-section="dashboard">
+          <span data-icon="home"></span> Panel nauki
+        </a>
+        <a class="side-link" href="#/courses" data-section="courses">
+          <span data-icon="book"></span> Katalog kursów
+          <span class="count">10</span>
+        </a>
+        <a class="side-link" href="#/cheatsheet" data-section="cheatsheet">
+          <span data-icon="list"></span> Ściągawka
+        </a>
+        <a class="side-link" href="#/badges" data-section="badges">
+          <span data-icon="award"></span> Odznaki
+        </a>
+
+        <div class="side-label">Ścieżki</div>
+        <a class="side-path" href="#/path/core">
+          <span class="pip pip--warm" aria-hidden="true"></span> Vulkan — fundamenty
+        </a>
+        <a class="side-path" href="#/path/advanced">
+          <span class="pip pip--pink" aria-hidden="true"></span> Vulkan — produkcja
+        </a>
+      </nav>
+
+      <div class="side-profile" id="sideProfile"></div>
+
+      <div class="sidebar-foot">
+        <span>PRISM v1.0</span>
+        <a href="index.html">Strona główna</a>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="menu-btn" type="button" data-action="menu" aria-label="Otwórz menu">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="crumbs" id="crumbs"></div>
+
+        <div class="top-actions">
+          <button class="search-trigger" type="button" data-action="open-search" aria-label="Szukaj. Ctrl K">
+            <span data-icon="search"></span>
+            <span>Szukaj…</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+          <span class="xp-pill" id="xpPill"></span>
+        </div>
+      </header>
+
+      <main class="view" id="view"></main>
+    </div>
+
+    <div class="app-overlay" aria-hidden="true"></div>
+
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Wyszukiwarka platformy">
+      <div class="palette-box">
+        <div class="palette-input-wrap">
+          <span data-icon="search"></span>
+          <input id="paletteInput" type="text" placeholder="Szukaj kursu, lekcji, tematu…" autocomplete="off" spellcheck="false" aria-label="Szukaj">
+          <button class="esc" type="button" data-action="close-search" aria-label="Zamknij wyszukiwarkę">esc</button>
+        </div>
+        <div class="palette-results" id="paletteResults"></div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:40px;text-align:center;color:#59627d;font-family:system-ui,sans-serif">
+      Platforma wymaga włączonego JavaScriptu. Włącz go w przeglądarce, aby korzystać z lekcji i zapisu postępów.
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-01-fundamenty.js"></script>
+  <script src="assets/js/courses-02-trojkat.js"></script>
+  <script src="assets/js/courses-03-zasoby.js"></script>
+  <script src="assets/js/courses-04-tekstury.js"></script>
+  <script src="assets/js/courses-05-swiatlo.js"></script>
+  <script src="assets/js/courses-06-synchronizacja.js"></script>
+  <script src="assets/js/courses-07-deskryptory.js"></script>
+  <script src="assets/js/courses-08-nowoczesny.js"></script>
+  <script src="assets/js/courses-09-wydajnosc.js"></script>
+  <script src="assets/js/courses-10-raytracing.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/platform.js"></script>
+</body>
+</html>

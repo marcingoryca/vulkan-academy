@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRISM — akademia Vulkan</title>
+  <meta name="description" content="Naucz się Vulkan od podstaw do zaawansowanego renderu: instance, swapchain, render pass, deskryptory, synchronizacja, compute i ray tracing. Praktyczne tutoriale po polsku.">
+  <meta name="theme-color" content="#f7f8fd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f8fd'/%3E%3Cpath d='M32 8 56 52H8Z' fill='%236366f1' stroke='%23141a2e' stroke-width='2'/%3E%3Cpath d='M32 8v44M8 52l24-26 24 26' stroke='%23ec4899' stroke-width='2' opacity='.8'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <nav class="site-nav" id="siteNav">
+    <div class="wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>PRISM<small>akademia Vulkan</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#sciezki">Ścieżki</a>
+        <a href="#program">Program</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#raytracing">Ray tracing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
+        <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Akademia Vulkan · po polsku</div>
+        <h1>Od pierwszego trójkąta do <em>pełnej kontroli.</em></h1>
+        <p>Vulkan od absolutnych podstaw po ray tracing. Instance, swapchain, render pass, deskryptory, synchronizacja, compute i promienie — bez kolekcjonowania tutoriali i bez kompilatora w przeglądarce.</p>
+        <div class="hero-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Zacznij za darmo <span data-icon="arrowRight"></span></a>
+          <a href="#program" class="btn btn--ghost">Zobacz program</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10</strong><span>kursów</span></div>
+          <div><strong>40</strong><span>lekcji</span></div>
+          <div><strong>2</strong><span>ścieżki</span></div>
+          <div><strong>100%</strong><span>po polsku</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame art-frame--back"></div>
+        <div class="art-frame art-frame--mid"></div>
+        <div class="art-canvas">
+          <svg class="scene" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbfcff"/>
+                <stop offset="0.62" stop-color="#f0f3ff"/>
+                <stop offset="1" stop-color="#e7ebfb"/>
+              </linearGradient>
+              <linearGradient id="bTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c7d2fe"/>
+                <stop offset="0.55" stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="bLeft" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#2563eb"/>
+              </linearGradient>
+              <linearGradient id="bRight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f9a8d4"/>
+                <stop offset="0.5" stop-color="#ec4899"/>
+                <stop offset="1" stop-color="#a855f7"/>
+              </linearGradient>
+              <radialGradient id="bGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#6366f1" stop-opacity="0.28"/>
+                <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bPink" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ec4899" stop-opacity="0.24"/>
+                <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bCyan" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
+                <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="bBlur"><feGaussianBlur stdDeviation="16"/></filter>
+              <filter id="bBlur4"><feGaussianBlur stdDeviation="4"/></filter>
+            </defs>
+
+            <rect width="720" height="520" fill="url(#bSky)"/>
+
+            <g stroke="#c3cbec" stroke-width="1" opacity="0.6">
+              <path d="M0 356 H720 M0 402 H720 M0 452 H720"/>
+              <path d="M100 330 H620 M70 380 H650"/>
+              <path d="M150 300 H570 M120 400 H600"/>
+              <path d="M150 330 L80 520 M260 330 L230 520 M380 330 L370 520 M500 330 L520 520 M610 330 L660 520"/>
+            </g>
+
+            <circle cx="300" cy="210" r="245" fill="url(#bGlow)"/>
+            <circle cx="510" cy="330" r="215" fill="url(#bPink)"/>
+            <circle cx="395" cy="110" r="170" fill="url(#bCyan)"/>
+
+            <!-- faceted prism -->
+            <g stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round">
+              <path d="M360 116 L512 218 L360 320 L208 218 Z" fill="url(#bTop)"/>
+              <path d="M208 218 L360 320 L360 468 L208 370 Z" fill="url(#bLeft)"/>
+              <path d="M512 218 L360 320 L360 468 L512 370 Z" fill="url(#bRight)"/>
+            </g>
+            <g stroke="rgba(255,255,255,.42)" stroke-width="1.2" fill="none">
+              <path d="M360 116 L360 320 M208 218 L360 320 L512 218 M360 320 L360 468"/>
+              <path d="M256 267 L360 320 M464 267 L360 320"/>
+              <path d="M260 330 L260 410 M310 355 L310 440 M410 355 L410 440 M460 330 L460 410"/>
+            </g>
+
+            <path d="M208 218 L360 116 L512 218" stroke="#67e8f9" stroke-width="4" fill="none" opacity="0.65" filter="url(#bBlur4)"/>
+            <path d="M512 218 L512 370" stroke="#f9a8d4" stroke-width="4" fill="none" opacity="0.7" filter="url(#bBlur4)"/>
+
+            <ellipse cx="372" cy="486" rx="210" ry="30" fill="#6366f1" opacity="0.18" filter="url(#bBlur)"/>
+
+            <g transform="translate(72,442)" stroke-linecap="round">
+              <circle cx="0" cy="0" r="26" fill="rgba(255,255,255,.9)" stroke="#c3cbec"/>
+              <path d="M0 0 L20 0" stroke="#ec4899" stroke-width="2"/>
+              <path d="M0 0 L-12 14" stroke="#6366f1" stroke-width="2"/>
+              <path d="M0 0 L0 -20" stroke="#0ea5e9" stroke-width="2"/>
+              <text x="24" y="4" fill="#c02676" font-family="JetBrains Mono, monospace" font-size="9">X</text>
+              <text x="-25" y="24" fill="#4f46e5" font-family="JetBrains Mono, monospace" font-size="9">Y</text>
+              <text x="-3" y="-26" fill="#0369a1" font-family="JetBrains Mono, monospace" font-size="9">Z</text>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace" fill="#7b849e" font-size="9">
+              <text x="556" y="460">Frame 0187</text>
+              <text x="556" y="476">VK · 3.2 ms</text>
+            </g>
+          </svg>
+
+          <div class="canvas-top">
+            <span class="zoom">100%</span>
+            <span class="canvas-doc">frame_0187</span>
+          </div>
+
+          <div class="tool-rail">
+            <span data-icon="mouse"></span>
+            <span data-icon="move"></span>
+            <span class="is-active" data-icon="camera"></span>
+            <span data-icon="sun"></span>
+            <span data-icon="image"></span>
+          </div>
+
+          <div class="layers-panel">
+            <header><span>Frame Debugger</span><i>GPU</i></header>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#a5b4fc,#4f46e5)"></span><span class="name">vkCmdBeginRenderPass</span><span class="mode">0.06 ms</span></div>
+            <div class="layer-row is-active"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#f9a8d4,#db2777)"></span><span class="name">vkCmdDrawIndexed(36)</span><span class="mode">1.10 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed)"></span><span class="name">vkCmdDispatch(64,1,1)</span><span class="mode">0.84 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#7dd3fc,#0284c7)"></span><span class="name">vkCmdCopyBuffer</span><span class="mode">0.22 ms</span></div>
+            <div class="layer-row"><span class="eye"></span><span class="thumb" style="background:linear-gradient(135deg,#fbcfe8,#a855f7)"></span><span class="name">vkQueuePresentKHR</span><span class="mode">1.20 ms</span></div>
+            <footer><span>5 zdarzeń</span><span>3.2 ms</span></footer>
+          </div>
+        </div>
+        <div class="art-note"><span class="dot"></span><span><strong>40 lekcji</strong> · od instancji do ray tracingu</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b>Vulkan</b> · Instance · Physical Device · Swapchain · Render Pass · Pipeline · SPIR-V · Descriptor Set · Command Buffer · Semaphore · Fence · VMA · Deferred · PBR · Compute · Ray Tracing ·</span>
+      <span><b>Vulkan</b> · Instance · Physical Device · Swapchain · Render Pass · Pipeline · SPIR-V · Descriptor Set · Command Buffer · Semaphore · Fence · VMA · Deferred · PBR · Compute · Ray Tracing ·</span>
+    </div>
+  </div>
+
+  <section class="section" id="sciezki">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Dwie ścieżki</div>
+          <h2>Jeden interfejs. Dwie <em>drogi.</em></h2>
+        </div>
+        <p>Fundamenty prowadzą od pierwszego `VkInstance` do świateł i tekstur. Produkcja wchodzi tam, gdzie liczą się klatki, deskryptory, pomiar i promienie.</p>
+      </div>
+      <div class="paths-grid" id="pathsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="program" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:20px">Program</div>
+          <h2>Dziesięć kursów. <em>Zero lania wody.</em></h2>
+        </div>
+        <p>Każda lekcja to konkretny krok pracy GPU. Kod piszesz i uruchamiasz w Visual Studio — platforma daje teorię, którą od razu wykorzystasz.</p>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <section class="section method-section" id="metoda">
+    <div class="wrap">
+      <div class="method-grid">
+        <div class="method-copy">
+          <div class="eyebrow">Metoda</div>
+          <h2>Uczysz się <em>rozumieniem,</em> nie kopiowaniem.</h2>
+          <p>Zamiast godzin teorii dostajesz krótką dawkę wiedzy, quiz i zadanie do wykonania w Visual Studio. Platforma nie kompiluje kodu — Ty masz pełną kontrolę.</p>
+          <div class="method-steps">
+            <div class="method-step">
+              <div class="step-num">01</div>
+              <div><h3>Czytasz zwięźle</h3><p>Każda lekcja to jedna konkretna umiejętność, fragment kodu i typowe błędy. Bez zbędnej teorii.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">02</div>
+              <div><h3>Piszesz w Visual Studio</h3><p>Kod z lekcji przenosisz do własnego projektu C++. Kompilujesz, uruchamiasz i debugujesz po swojemu.</p></div>
+            </div>
+            <div class="method-step">
+              <div class="step-num">03</div>
+              <div><h3>Utrwalasz quizem</h3><p>Krótki test sprawdza, czy rozumiesz pojęcia. Postęp, notatki i wyniki zapisują się lokalnie.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-panel">
+          <div class="pipeline-head"><span class="dot"></span> Vulkan · jedna klatka</div>
+          <div class="pipeline-flow">
+            <div class="pf-stage"><span>01</span><strong>Instance</strong><em>warstwy + rozszerzenia</em></div>
+            <div class="pf-stage"><span>02</span><strong>Device</strong><em>GPU i kolejki</em></div>
+            <div class="pf-stage"><span>03</span><strong>Swapchain</strong><em>obrazy prezentacji</em></div>
+            <div class="pf-stage"><span>04</span><strong>Render Pass</strong><em>attachmenty</em></div>
+            <div class="pf-stage"><span>05</span><strong>Pipeline</strong><em>SPIR-V + stany</em></div>
+            <div class="pf-stage"><span>06</span><strong>Draw &amp; Present</strong><em>semafory + fence</em></div>
+          </div>
+          <div class="pipeline-note"><span>CPU nagrywa</span><span>GPU wykonuje</span><span>Present pokazuje</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="raytracing">
+    <div class="wrap">
+      <div class="lookdev-panel">
+        <div class="lookdev-copy">
+          <div class="eyebrow" style="margin-bottom:0">Ścieżka 02</div>
+          <h2>Ray tracing.<br>Od <em>promienia</em> do obrazu.</h2>
+          <p>Nie uczymy kopiowania presetów. Uczymy jawnego modelu: akceleratory, shadery ray generation, closest hit i miss, shader binding table, denoiser i hybrydowy render z rasteryzacją.</p>
+          <div class="lookdev-tags">
+            <span>VK_KHR_ray_tracing</span>
+            <span>BLAS / TLAS</span>
+            <span>Raygen</span>
+            <span>Closest hit</span>
+            <span>SBT</span>
+            <span>Denoiser</span>
+          </div>
+          <a href="platform.html#/path/advanced" class="btn btn--primary">Wejdź w ścieżkę produkcji <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="lookdev-visual">
+          <svg viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="lvBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbfcff"/>
+                <stop offset="0.55" stop-color="#f0f3ff"/>
+                <stop offset="1" stop-color="#e9e6ff"/>
+              </linearGradient>
+              <radialGradient id="lvWarm" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.45"/>
+                <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvCool" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ec4899" stop-opacity="0.34"/>
+                <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="lvBall" cx="0.36" cy="0.3" r="0.72">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="0.22" stop-color="#c7d2fe"/>
+                <stop offset="0.52" stop-color="#818cf8"/>
+                <stop offset="0.78" stop-color="#7c3aed"/>
+                <stop offset="1" stop-color="#3b0764"/>
+              </radialGradient>
+              <filter id="lvBlur"><feGaussianBlur stdDeviation="18"/></filter>
+              <filter id="lvBlur6"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <rect width="640" height="620" fill="url(#lvBg)"/>
+            <circle cx="250" cy="230" r="230" fill="url(#lvWarm)"/>
+            <circle cx="500" cy="300" r="210" fill="url(#lvCool)"/>
+
+            <ellipse cx="320" cy="505" rx="240" ry="40" fill="#6366f1" opacity="0.2" filter="url(#lvBlur)"/>
+
+            <circle cx="320" cy="300" r="168" fill="url(#lvBall)"/>
+            <circle cx="320" cy="300" r="168" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.5"/>
+            <ellipse cx="320" cy="360" rx="110" ry="34" fill="rgba(236,72,153,.16)" filter="url(#lvBlur6)"/>
+            <circle cx="258" cy="240" r="26" fill="#fff" opacity="0.9" filter="url(#lvBlur6)"/>
+
+            <g stroke-linecap="round">
+              <path d="M120 120 L270 210" stroke="#8b5cf6" stroke-width="2" opacity="0.55"/>
+              <path d="M520 120 L390 200" stroke="#ec4899" stroke-width="2" opacity="0.5"/>
+              <path d="M320 60 L320 150" stroke="#0ea5e9" stroke-width="2" opacity="0.35"/>
+            </g>
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6b7392">
+              <text x="100" y="108">BLAS · 1</text>
+              <text x="500" y="108">TLAS · 24</text>
+              <text x="330" y="52">SBT · RAYGEN</text>
+              <text x="470" y="560">exposure 1.00</text>
+              <text x="470" y="576">ACES · on</text>
+            </g>
+            <g stroke="#c3cbec" stroke-width="1" fill="none">
+              <rect x="42" y="440" width="118" height="70" rx="8"/>
+              <text x="54" y="462" font-family="JetBrains Mono, monospace" font-size="9" fill="#7b849e">FRAME 0187</text>
+              <text x="54" y="480" font-family="JetBrains Mono, monospace" font-size="9" fill="#7b849e">1920 × 1080</text>
+              <text x="54" y="498" font-family="JetBrains Mono, monospace" font-size="9" fill="#6d28d9">3.2 ms</text>
+            </g>
+          </svg>
+          <div class="palette-float" aria-label="Paleta kolorów">
+            <span>Formaty</span>
+            <button class="sw" style="background:#6366f1" data-hex="#6366f1" aria-label="Kopiuj #6366f1"></button>
+            <button class="sw" style="background:#8b5cf6" data-hex="#8b5cf6" aria-label="Kopiuj #8b5cf6"></button>
+            <button class="sw" style="background:#ec4899" data-hex="#ec4899" aria-label="Kopiuj #ec4899"></button>
+            <button class="sw" style="background:#22d3ee" data-hex="#22d3ee" aria-label="Kopiuj #22d3ee"></button>
+            <button class="sw" style="background:#f7f8fd" data-hex="#f7f8fd" aria-label="Kopiuj #f7f8fd"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <div class="eyebrow">FAQ</div>
+          <h2>Zanim <em>zaczniemy.</em></h2>
+          <p>Najczęstsze pytania osób, które chcą nauczyć się Vulkan świadomie, a nie kolekcjonować tutoriale.</p>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Czy kurs jest dla zupełnie początkujących? <span class="plus"></span></summary>
+            <p>W grafice — tak. Zaczynamy od modelu API i pierwszego trójkąta. Zakładamy jednak podstawy C++: zmienne, funkcje, wskaźniki, klasy i RAII. Jeśli ich nie masz, najpierw ogarnij C++ — Vulkan będzie wtedy znacznie prostszy.</p>
+          </details>
+          <details>
+            <summary>Czy platforma kompiluje mój kod? <span class="plus"></span></summary>
+            <p>Nie i to celowe. Nie ma tu kompilatora ani playgroundu. Kod z lekcji przenosisz do Visual Studio 2022, kompilujesz i debugujesz we własnym projekcie. Platforma daje teorię, fragmenty kodu, quizy i notatki.</p>
+          </details>
+          <details>
+            <summary>Czego potrzebuję do nauki? <span class="plus"></span></summary>
+            <p>Windows 10/11, Visual Studio 2022 z workloadem C++ oraz Vulkan SDK. Przyda się GPU ze sterownikiem wspierającym Vulkan 1.3. Ray tracing wymaga rozszerzeń `VK_KHR_ray_tracing_pipeline` i `VK_KHR_acceleration_structure`, ale pierwsze kursy uruchomisz na większości kart.</p>
+          </details>
+          <details>
+            <summary>Ile czasu zajmie cała ścieżka? <span class="plus"></span></summary>
+            <p>Łącznie to około 36 godzin lekcji i drugie tyle praktyki w Visual Studio. W tempie jednej lekcji dziennie — miesiąc do solidnych podstaw, dwa–trzy do świadomego renderu i ray tracingu. Tempo zależy od Ciebie; platforma pamięta postęp.</p>
+          </details>
+          <details>
+            <summary>Czy dostanę certyfikat? <span class="plus"></span></summary>
+            <p>Platforma zapisuje ukończone lekcje, wyniki quizów, poziom XP i odznaki. To wersja demonstracyjna — generowanie certyfikatów PDF nie jest częścią tego wydania.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div>
+          <h2>Otwórz Visual Studio.<br>I <em>zacznij.</em></h2>
+          <p>Bez rejestracji, bez karty. Postęp zapisuje się w Twojej przeglądarce, a każdą lekcję możesz wrócić w dowolnym momencie.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="platform.html#/dashboard" class="btn btn--primary">Przejdź do platformy <span data-icon="arrowRight"></span></a>
+          <a href="#sciezki" class="btn btn--ghost">Najpierw program</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+<footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>PRISM<small>akademia Vulkan</small></span>
+          </a>
+          <p>Niezbędnik warsztatowy dla osób, które chcą zrozumieć grafikę. Vulkan, shadery i render bez zbędnych ozdobników.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h3>Platforma</h3>
+            <a href="platform.html#/dashboard">Panel nauki</a>
+            <a href="platform.html#/courses">Katalog kursów</a>
+            <a href="platform.html#/cheatsheet">Ściągawka</a>
+            <a href="platform.html#/badges">Odznaki</a>
+          </div>
+          <div class="footer-col">
+            <h3>Ścieżki</h3>
+            <a href="platform.html#/path/core">Vulkan — fundamenty</a>
+            <a href="platform.html#/path/advanced">Vulkan — produkcja</a>
+            <a href="platform.html#/course/fundamenty">Fundamenty</a>
+            <a href="platform.html#/course/pierwszy-trojkat">Pierwszy trójkąt</a>
+          </div>
+          <div class="footer-col">
+            <h3>Informacje</h3>
+            <a href="#faq">FAQ</a>
+            <a href="#metoda">Metoda</a>
+            <a href="README.md">Dokumentacja</a>
+            <a href="platform.html#/dashboard">Zacznij naukę</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 PRISM · akademia Vulkan</div>
+        <div class="made"><span></span> Wersja demonstracyjna — postęp zapisuje się lokalnie w przeglądarce</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/courses-01-fundamenty.js"></script>
+  <script src="assets/js/courses-02-trojkat.js"></script>
+  <script src="assets/js/courses-03-zasoby.js"></script>
+  <script src="assets/js/courses-04-tekstury.js"></script>
+  <script src="assets/js/courses-05-swiatlo.js"></script>
+  <script src="assets/js/courses-06-synchronizacja.js"></script>
+  <script src="assets/js/courses-07-deskryptory.js"></script>
+  <script src="assets/js/courses-08-nowoczesny.js"></script>
+  <script src="assets/js/courses-09-wydajnosc.js"></script>
+  <script src="assets/js/courses-10-raytracing.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>
