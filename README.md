@@ -2,7 +2,9 @@ FULL AI GENERATED PLATFORM at the moment
 
 Use with extreme caution and at own risk
 
-Now in Polish only
+Now in Polish and English (PL / EN language switch)
+
+**Polski** | [English](README.en.md)
 
 # PRISM — akademia Vulkan
 
@@ -55,10 +57,23 @@ vulkan-academy/
         ├── courses-08-nowoczesny.js
         ├── courses-09-wydajnosc.js
         ├── courses-10-raytracing.js
+        ├── data/
+        │   └── en/
+        │       ├── data.en.js               # ścieżki i odznaki (EN)
+        │       └── courses-*.en.js          # 10 kursów (EN)
+        ├── i18n.js             # PL / EN: przełącznik języka, słownik UI, WL()
         ├── icons.js            # zestaw ikon SVG
         ├── platform.js         # routing, widoki, quizy, postęp
         └── landing.js          # renderowanie landingu
 ```
+
+Kolejność skryptów ma znaczenie: `data.js` → kursy PL → `data/en/*` → `i18n.js` → `icons.js` → `landing.js` / `platform.js`.
+
+## Język (PL / EN)
+
+- Przełącznik `PL | EN` znajduje się w nagłówku strony głównej i na górnym pasku platformy.
+- Wybór języka zapisuje się w `localStorage` pod kluczem **`prism-lang`**; można też wymusić język parametrem `?lang=en` lub `?lang=pl`.
+- Treści kursów EN są w `assets/js/data/en/` i ładują się z `window.WIZJA_LANG = "en"`; `data.js` kieruje je do `VULKAN_DATA.enCourses` / `enPaths` / `enAchievements`, a `i18n.js` podmienia aktywne zestawy danych i tłumaczy statyczny interfejs.
 
 ## Mapa kursów
 
@@ -124,7 +139,7 @@ Po dodaniu pliku dopisz `<script>` w `index.html` i `platform.html`. Identyfikat
 
 ## Zasady treści
 
-- Wszystko po polsku, kod i nazwy API po angielsku.
+- Interfejs i treści po polsku (EN w `assets/js/data/en/`), kod i nazwy API po angielsku.
 - Każda lekcja: jedna konkretna umiejętność, fragment kodu i ćwiczenie do wykonania poza platformą.
 - Quiz zawsze ma 4 pytania, 4 odpowiedzi i pole `explain`.
 - Bez kompilatora, sandboxa i testów w przeglądarce — to świadoma decyzja projektowa.

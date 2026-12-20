@@ -6,6 +6,16 @@
   <title>PRISM — akademia Vulkan</title>
   <meta name="description" content="Naucz się Vulkan od podstaw do zaawansowanego renderu: instance, swapchain, render pass, deskryptory, synchronizacja, compute i ray tracing. Praktyczne tutoriale po polsku.">
   <meta name="theme-color" content="#f7f8fd">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var s = localStorage.getItem("prism-lang");
+        var l = q === "en" || q === "pl" ? q : (s === "en" ? "en" : "pl");
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -28,6 +38,10 @@
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button class="lang-btn" type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+          <button class="lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
         <a href="platform.html" class="btn btn--ghost btn--sm">Wejdź do platformy</a>
         <a href="platform.html#/dashboard" class="btn btn--primary btn--sm">Zacznij naukę <span data-icon="arrowRight"></span></a>
       </div>
@@ -430,6 +444,18 @@
   <script src="assets/js/courses-08-nowoczesny.js"></script>
   <script src="assets/js/courses-09-wydajnosc.js"></script>
   <script src="assets/js/courses-10-raytracing.js"></script>
+  <script src="assets/js/data/en/data.en.js"></script>
+  <script src="assets/js/data/en/courses-01-fundamenty.en.js"></script>
+  <script src="assets/js/data/en/courses-02-trojkat.en.js"></script>
+  <script src="assets/js/data/en/courses-03-zasoby.en.js"></script>
+  <script src="assets/js/data/en/courses-04-tekstury.en.js"></script>
+  <script src="assets/js/data/en/courses-05-swiatlo.en.js"></script>
+  <script src="assets/js/data/en/courses-06-synchronizacja.en.js"></script>
+  <script src="assets/js/data/en/courses-07-deskryptory.en.js"></script>
+  <script src="assets/js/data/en/courses-08-nowoczesny.en.js"></script>
+  <script src="assets/js/data/en/courses-09-wydajnosc.en.js"></script>
+  <script src="assets/js/data/en/courses-10-raytracing.en.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/icons.js"></script>
   <script src="assets/js/landing.js"></script>
 </body>

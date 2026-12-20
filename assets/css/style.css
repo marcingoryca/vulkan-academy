@@ -59,6 +59,38 @@ body::before {
 
 ::selection { background: rgba(99, 102, 241, 0.22); color: #141a2e; }
 
+/* ---------- language switch (PL / EN) ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(20, 26, 46, 0.04);
+}
+.lang-btn {
+  min-width: 36px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  transition: background 0.18s, color 0.18s;
+}
+.lang-btn:hover { color: var(--text); background: rgba(20, 26, 46, 0.07); }
+.lang-btn.is-active { background: var(--mint); color: #fff; }
+.lang-switch--compact { padding: 2px; border-radius: 10px; }
+.lang-switch--compact .lang-btn { min-width: 32px; height: 26px; padding: 0 8px; font-size: 9.5px; border-radius: 8px; }
+@media (max-width: 720px) {
+  .nav-actions .lang-switch { order: -1; }
+}
+
 img, svg, canvas { display: block; max-width: 100%; }
 
 button, input, textarea, select { font: inherit; color: inherit; }
